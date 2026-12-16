@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>לומדים Bubble Sort</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            text-align: center;
+            padding: 30px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 { color: #4338ca; }
+
+        .numbers {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 35px 0;
+            flex-wrap: wrap;
+        }
+
+        .number {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #c7d2fe;
+            border-radius: 10px;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .active { background: #facc15; }
+        .sorted { background: #86efac; }
+
+        button {
+            padding: 12px 22px;
+            margin: 8px;
+            border: none;
+            border-radius: 8px;
+            background: #4338ca;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #312e81; }
+
+        .info {
+            margin-top: 25px;
+            padding: 15px;
+            background: #eef2ff;
+            border-radius: 10px;
+            min-height: 50px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>לומדים מיון בועות (Bubble Sort)</h1>
+
+    <p>
+        האלגוריתם משווה בין שני מספרים סמוכים.
+        אם המספר הראשון גדול יותר, מחליפים ביניהם.
+    </p>
+
+    <h3>המערך:</h3>
+
+    <div class="numbers" id="numbers"></div>
+
+    <button onclick="nextStep()">השלב הבא</button>
+    <button onclick="resetSort()">התחל מחדש</button>
+
+    <div class="info" id="message">
+        לחצו על השלב הבא כדי להתחיל במיון.
+    </div>
+
+</div>
+
+<script>
+    let original = [5, 2, 8, 1, 4];
+    let arr = [...original];
+
+    let i = 0;
+    let j = 0;
+    let finished = false;
+
+    function showArray() {
+        let area = document.getElementById("numbers");
+        area.innerHTML = "";
+
+        for (let k = 0; k < arr.length; k++) {
+            let box = document.createElement("div");
+            box.className = "number";
+
+            if (finished) {
+                box.classList.add("sorted");
+            } else if (k === j || k === j + 1) {
+                box.classList.add("active");
+            }
+
+            box.textContent = arr[k];
+            area.appendChild(box);
+        }
+    }
+
+    function nextStep() {
+        if (finished) return;
+
+        if (i >= arr.length - 1) {
+            finished = true;
+            showArray();
+            document.getElementById("message").textContent =
+                "כל הכבוד! המערך מוין בהצלחה.";
+            return;
+        }
+
+        let first = arr[j];
+        let second = arr[j + 1];
+        let message = "";
+
+        if (first > second) {
+            arr[j] = second;
+            arr[j + 1] = first;
+
+            message = "המספר " + first +
+                " גדול מהמספר " + second +
+                ". לכן החלפנו ביניהם.";
+        } else {
+            message = "המספר " + first +
+                " קטן או שווה למספר " + second +
+                ". אין צורך להחליף ביניהם.";
+        }
+
+        j++;
+
+        if (j >= arr.length - 1 - i) {
+            j = 0;
+            i++;
+        }
+
+        showArray();
+        document.getElementById("message").textContent = message;
+    }
+
+    function resetSort() {
+        arr = [...original];
+        i = 0;
+        j = 0;
+        finished = false;
+
+        showArray();
+
+        document.getElementById("message").textContent =
+            "המערך אופס. לחצו על השלב הבא כדי להתחיל.";
+    }
+
+    showArray();
+</script>
+
+</body>
+</html>
